@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassVote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="login-mark">CV</div>
+      <p class="eyebrow">CLASSVOTE</p>
+      <h1>Нэвтрэх</h1>
+      <label for="loginRole">Эрх</label>
+      <select id="loginRole" name="loginRole" required>
+        <option value="student">Сурагч</option>
+        <option value="teacher">Багш</option>
+      </select>
+      <div id="studentAccessGroup">
+        <label for="studentPassword">Ангийн нууц үг</label>
+        <input id="studentPassword" name="studentPassword" type="password" placeholder="Нууц үг" autocomplete="current-password" required>
+      </div>
+      <div id="teacherClassGroup" hidden>
+        <label for="teacherClass">Ангиа сонгоно уу</label>
+        <select id="teacherClass" name="teacherClass" disabled>
+          <option value="9А">9А анги</option>
+          <option value="9Б">9Б анги</option>
+        </select>
+      </div>
+      <div id="studentNameGroup">
+        <label id="studentNameLabel" for="studentName">Өөрийн nickname-ийг сонгоно уу</label>
+        <select id="studentName" name="studentName" required>
+          <option value="">Нууц үгээ оруулна уу</option>
+        </select>
+        <p class="login-hint">Сурагч nickname-ээ жагсаалтаас сонгоно.</p>
+      </div>
+      <div id="teacherNameGroup" hidden>
+        <label for="teacherName">Багшийн нэр / nickname</label>
+        <input id="teacherName" name="teacherName" type="text" placeholder="Нэрээ оруулна уу" autocomplete="name" disabled>
+        <p id="teacherNameHint" class="login-hint">Ангиа сонгоод нэрээ оруулна.</p>
+      </div>
+      <p id="loginError" class="login-error" role="alert"></p>
+      <button class="login-button" type="submit">Нэвтрэх</button>
+    </form>
+  </section>
+
+  <main id="mainApp" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CV</span>
+        <span>ClassVote</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="theme-control">
+          <button id="themeToggleButton" class="theme-toggle" type="button" aria-label="Өнгө болон дэвсгэр сонгох" aria-expanded="false">🎨</button>
+          <div id="themeMenu" class="theme-menu" role="group" aria-label="Өнгө болон дэвсгэр сонгох" hidden>
+            <button type="button" data-theme="violet"><span class="theme-swatch swatch-violet"></span>Нил ягаан</button>
+            <button type="button" data-theme="mint"><span class="theme-swatch swatch-mint"></span>Ногоон</button>
+            <button type="button" data-theme="rose"><span class="theme-swatch swatch-rose"></span>Ягаан</button>
+            <div class="theme-menu-divider"></div>
+            <span class="theme-menu-heading">Дэвсгэр</span>
+            <button type="button" data-background="soft"><span class="theme-swatch background-soft"></span>Үүлэн</button>
+            <button type="button" data-background="sky"><span class="theme-swatch background-sky"></span>Тэнгэр</button>
+            <button type="button" data-background="sunset"><span class="theme-swatch background-sunset"></span>Нар жаргах</button>
+            <button type="button" data-background="mint"><span class="theme-swatch background-mint"></span>Сэрүүн ногоон</button>
+          </div>
+        </div>
+        <div id="studentBadge" class="class-pill">9Б анги · сурагч</div>
+        <button id="nicknameButton" class="back-button" type="button" hidden>Nickname</button>
+        <button id="rosterEditButton" class="back-button" type="button" hidden>Нэрс засах</button>
+        <button id="teacherHistoryButton" class="back-button" type="button" hidden>Түүх</button>
+        <button id="teacherEditButton" class="back-button" type="button" hidden>Засах</button>
+        <button id="backButton" class="back-button" type="button" disabled>Бүгдийг буцаах</button>
+        <button id="pollListButton" class="back-button" type="button" hidden>Poll-ууд</button>
+        <button id="logoutButton" class="back-button" type="button">Гарах</button>
+      </div>
+    </header>
+
+    <div id="pollHome">
+      <section class="hero">
+        <p class="eyebrow">CLASSVOTE</p>
+        <h1>Санал асуултууд</h1>
+        <p class="deadline">Санал өгөх poll-оо сонгоорой.</p>
+      </section>
+      <section id="pollCards" class="poll-grid" aria-label="Санал асуултууд"></section>
+      <section id="createPollPanel" class="teacher-panel" hidden>
+        <div class="results-heading">
+          <h2>Шинэ poll нээх</h2>
+        </div>
+        <form id="createPollForm" class="create-poll-form">
+          <label for="newPollTitle">Poll-ийн гарчиг</label>
+          <input id="newPollTitle" type="text" maxlength="70" placeholder="Жишээ: Ангийн аяллын газар" required>
+          <label for="newPollOptions">Нэр дэвшигч эсвэл сонголтууд</label>
+          <textarea id="newPollOptions" rows="4" placeholder="Сонголт бүрийг шинэ мөрөнд бичнэ" required></textarea>
+          <button type="submit">Poll үүсгэх</button>
+        </form>
+      </section>
+      <section id="rosterPanel" class="teacher-panel" hidden>
+        <div class="results-heading">
+          <h2><span id="rosterClassLabel">9Б</span> ангийн хүүхдүүд</h2>
+          <span>30 нэр</span>
+        </div>
+        <form id="rosterEditorForm" class="roster-editor-form">
+          <div id="rosterEditorRows" class="roster-editor-rows"></div>
+          <button type="submit">Нэрс хадгалах</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="pollView" hidden>
+      <section class="hero">
+        <p id="electionClass" class="eyebrow">9Б АНГИ</p>
+        <h1 id="pollTitle">Ангийн даргын сонгууль</h1>
+        <p id="pollDescription" class="deadline">Санал өгөх poll</p>
+        <p id="voteRule" class="vote-rule">Хэд хэдэн өөр сонголт хийж болно.</p>
+        <div class="turnout"><strong id="turnoutCount">30-аас 0</strong> сурагч саналаа өгсөн</div>
+      </section>
+
+      <section id="teacherPanel" class="teacher-panel" hidden>
+        <div class="results-heading">
+          <h2 id="teacherPanelTitle">Poll-ийн тохиргоо</h2>
+        </div>
+        <div class="voting-setting">
+          <label for="votingMode">Сурагч хэдэн сонголт хийх вэ?</label>
+          <select id="votingMode">
+            <option value="single">Зөвхөн нэг</option>
+            <option value="multiple">Олон өөр сонголт</option>
+          </select>
+        </div>
+        <div class="candidate-editor">
+          <form id="candidateBulkEditForm" class="bulk-edit-form">
+            <label class="poll-title-edit" for="editPollTitle">Poll-ийн гарчиг
+              <input id="editPollTitle" type="text" maxlength="70" required>
+            </label>
+            <div id="candidateEditorRows" class="candidate-editor-rows"></div>
+            <button type="submit">Хадгалах</button>
+          </form>
+        </div>
+        <form id="addCandidateForm" class="add-candidate-form">
+          <input id="newCandidateName" type="text" placeholder="Шинэ сонголт" maxlength="40" required>
+          <input id="newCandidateVotes" type="number" placeholder="Санал" min="0" value="0" required>
+          <input id="newCandidateImage" type="file" accept="image/*" aria-label="Сонголтын зураг">
+          <button type="submit">Нэмэх</button>
+        </form>
+        <div class="vote-audit">
+          <h3>Хэн хэнд санал өгсөн</h3>
+          <div id="voteAudit"></div>
+        </div>
+      </section>
+
+      <section id="voters" class="voters" aria-label="Poll-ийн сонголтууд"></section>
+
+      <section class="leader-panel" aria-live="polite" aria-label="Одоогийн тэргүүлэгч">
+        <div class="leader-icon" aria-hidden="true">★</div>
+        <div>
+          <p class="leader-label">Одоогоор тэргүүлж байна</p>
+          <h2 id="currentLeader">Санал тоолж байна...</h2>
+        </div>
+        <strong id="leaderVoteCount"></strong>
+      </section>
+
+      <section class="results">
+        <div class="results-heading">
+          <h2>Шууд үр дүн</h2>
+          <span id="totalVotes">0 санал</span>
+        </div>
+        <div id="resultList"></div>
+      </section>
+
+      <section id="voteHistoryPanel" class="teacher-panel" hidden>
+        <div class="results-heading">
+          <h2>Саналын түүх</h2>
+        </div>
+        <div id="voteHistory"></div>
+      </section>
+    </div>
+    <dialog id="nicknameDialog" class="nickname-dialog">
+      <form id="nicknameForm">
+        <h2>Nickname солих</h2>
+        <label for="nicknameInput">Шинэ nickname</label>
+        <input id="nicknameInput" type="text" maxlength="40" required>
+        <div class="nickname-actions">
+          <button id="cancelNicknameButton" type="button">Болих</button>
+          <button type="submit">Хадгалах</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
